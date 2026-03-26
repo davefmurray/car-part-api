@@ -1,0 +1,200 @@
+
+    <html>
+    <head>
+    <title>Search Results</title>
+    <meta charset="UTF-8">
+    <meta name="KEYWORDS" content="auto, automotive, car, parts, trucks, used, recycled, vehicles, mercedes, mitsubishi, ford, GMC, chrysler, engines, hood, maintenance, BMW, auto parts, cars parts, automobile parts, engine assembly, quality auto parts, quality car parts, part finder, automobile repair, automotive recyclers">
+    <meta name="DESCRIPTION" content="160 Million used auto parts instantly searchable. Shop our large selection of parts based on brand, price, description, and location. Order the part with stock number in hand.">
+
+    <style>
+    <!--
+		body            { font-size: 10pt; font-family: Arial, Verdana, sans-serif; }
+		body, div       { font-size: 10pt; font-family: Arial, Verdana, sans-serif; }
+		body, td        { font-size: 10pt; font-family: Arial, Verdana, sans-serif; }
+		.table1         { font-size: 10pt; text-align: left;   }
+		.table2         { font-size: 10pt; text-align: center; }
+		.table3         { font-size: 10pt; text-align: center; }
+		.menuHeader     { font-size: 10pt; font-weight: bold;  }
+		.header         { font-size: 18pt; font-weight: bold; text-align: center; }
+		.white          { font-size: 12pt; font-weight: bold; color: #F0F0F0; }
+		.emailMsg       { font-size: 13pt; font-weight: bold; color: #F0F0F0; text-align: center;}
+		.results        { font-size: 12pt; font-weight: bold; color: #000000; text-align: center;}
+		.small          { font-size: 10pt; font-weight: normal; }
+		.larger         { font-size: 12pt; }
+		.footer         { font-size:  8pt; }
+        .pid            { color: #FFFFFF; }
+        .btn_link       { text-decoration: none}
+		#partcount      { font-size:  8pt;  font-weight: bold; color: black; background-color: transparent; 
+       		              position: absolute; left: 3px; top: 20px; z-index: 999;
+                          width: 100%; text-align: center;
+                        }
+		#intapp         { font-size: 8pt;  font-weight: bold; color: black; background-color: transparent; 
+		    	          position: absolute; left: 3px; top: 20px; z-index: 999;
+                          width: 100%; text-align: center;
+                        }
+		#crashlinkapp         { font-size: 8pt;  font-weight: bold; color: black; background-color: transparent; 
+		    	          position: absolute; left: 3px; top: 25px; z-index: 999;
+                          width: 100%; text-align: center;
+                        }                        
+img.chatbtn {
+    width: 84px;
+    height: 31px;
+    vertical-align: middle;
+    margin: 2px -2px -2px 0px;
+    cursor: pointer;
+    cursor: hand;
+    border: medium none;
+    outline: medium none;
+}
+
+    -->
+    </style>
+    <script LANGUAGE="JavaScript" type='text/javascript' src='/inventory/jquery-3.5.0.min.js'></script>   
+	<script LANGUAGE="JavaScript" type='text/javascript' src='/inventory/jquery-migrate-3.3.1.min.js'></script>
+   
+<script LANGUAGE="JavaScript" type='text/javascript' src='/inventory/jquery-3.5.0.min.js'></script><script LANGUAGE="JavaScript" type='text/javascript' src='/inventory/jquery-migrate-3.3.1.min.js'></script><script type='text/javascript'>
+        var original_date = '2018';
+        var original_vin_search = '1';
+        var original_dbmodel = '22.10.1.1'; 
+        
+        function setInterchange( newval ) {
+            document.getElementById("dbModel").value = original_dbmodel;
+            document.getElementById("userInterchange").value = newval;
+            document.getElementById("userSearch").value = "int";
+            document.getElementById("vinSearch").value = original_vin_search;
+            setDate(original_date);
+            return true;
+        }
+        
+        function setNonInterchange( newval ) {         
+            document.getElementById("dbModel").value = newval;
+            document.getElementById("userInterchange").value = "None";
+            document.getElementById("userSearch").value = "exact";
+            document.getElementById("vinSearch").value = "0";
+            return true;
+        }
+        
+        function setDate(val) {
+            var formObj = document.getElementById("MainForm");
+            if( formObj )
+              if( formObj.userDate ) {
+                for (var i = 0; i < formObj.userDate.length; i++) 
+                  if (getOptionValue(formObj.userDate[i]) == val)
+                    formObj.userDate[i].selected = true;
+                  else
+                    formObj.userDate[i].selected = false;
+                    
+                for (var i = 0; i < formObj.userDate2.length; i++) 
+                  if (getOptionValue(formObj.userDate2[i]) == val)
+                    formObj.userDate2[i].selected = true;
+                  else
+                    formObj.userDate2[i].selected = false;
+            }
+        }
+
+        function getOptionValue( opt ) {
+          if( opt.value ) return opt.value
+            else return opt.text;
+        }
+
+        function submbitCheck() {
+        	
+        	 $('input[name=dummyVar]:checked', '#MainForm').each(function(){
+                if( "int" == $(this).data("type") ) {
+                    setInterchange( $(this).val() );
+                } else if(  "nonint" == $(this).data("type") ) {
+                    setNonInterchange( $(this).val() ); 
+                }
+            });     	        	
+        	
+           var formObj = document.getElementById("MainForm");
+           if( formObj ) {
+             if(  'int' == formObj.userSearch.value ) {
+               setDate(original_date);
+             }
+           }
+           return true;                                                     
+        }
+
+        history.navigationMode = 'compatible'; 
+        $(document).ready(function(){ 
+          $('input[name="dummyVar"]:checked').each(function(){setInterchange($(this).val())}); 
+          $('input.non-interchange[name="dummyVar"]:checked').each(function(){setNonInterchange($(this).val())}); 
+       });
+
+    </script>
+    </head>
+<body bgcolor="#FFFFFF" background="../bg2.gif" text="black" link="#000000" alink="#000000" vlink="#000000" " ><CENTER><IMG SRC="../InvLogo.jpg" ALT="Logo" HEIGHT=110 WIDTH=250></center><center><table border=1 width=500 nowrap cellspacing=0><tr height="38"><td bgcolor="#e4e4e4" height="38" width="100%" style="padding: 15px 15px 15px 15px;"><center><font face="Arial,Helvetica,Geneva,Swiss,SunSans-Regular"><script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+ga('create', 'UA-68221503-1', 'auto');
+
+
+ga('send', 'pageview', '/cgi-bin/search.cgi/interchange');
+
+</script><b>2018 Dodge Charger </b><br><b>Caliper</b></font></center><tr><td bgcolor="#e4e4e4" width="100%"><CENTER><BR><FORM METHOD="POST" id="MainForm" ACTION="/cgi-bin/search.cgi" onSubmit="return submbitCheck();">
+<input type="hidden" NAME="ref" VALUE="">
+<input type="hidden" NAME="sessionID" VALUE="18000000092640203">
+<input type="hidden" NAME="iKey" VALUE="">
+<input type="hidden" NAME="userModel" VALUE="Dodge Charger">
+<input type="hidden" NAME="userPart" VALUE="Caliper">
+<input type="hidden" NAME="uID" VALUE="">
+<input type="hidden" NAME="uPass" VALUE="">
+<input type="hidden" NAME="dbPart" VALUE="536.1">
+<input type="hidden" NAME="dbSubPart" VALUE="">
+<input type="hidden" NAME="userLocation" VALUE="All States">
+<input type="hidden" NAME="userPreference" VALUE="price">
+<input type="hidden" NAME="userPage" VALUE="1">
+<input type="hidden" NAME="confirm_yes" VALUE="">
+<input type="hidden" NAME="confirm_no" VALUE="">
+<input type="hidden" NAME="iCN" VALUE="">
+<input type="hidden" NAME="userClaim" VALUE="">
+<input type="hidden" NAME="userClaimer" VALUE="">
+<input type="hidden" NAME="userLang" VALUE="">
+<input type="hidden" NAME="userZip" VALUE="32073">
+<input type="hidden" NAME="userLat" VALUE="30.1700000">
+<input type="hidden" NAME="userLong" VALUE="-81.7601000">
+
+		<input type="hidden" NAME="userCSA" VALUE="">
+<input type="hidden" NAME="userMCO" VALUE="">
+<input type="hidden" NAME="userAdjuster" VALUE="">
+<input type="hidden" NAME="userItem" VALUE="">
+<input type='hidden' name='limitYears' value=''>
+<input type='hidden' name='userVIN' value='2C3CDXBG2JH******'>
+<input type='hidden' name='userVINModelID' value=''>
+<input type="hidden" name="userIMS" value=""><input type="hidden" name="imsFullSpecification" value=""><table cellspacing=0 nowrap><tr><td align=center><table nowrap><tr><td nowrap><BR><input type='hidden' id='userInterchange' name='userInterchange' value='FDE}}L}536}604998}HO'><input type='hidden' id='userSearch' name='userSearch' value='int'><input type='hidden' id='dbModel' name='dbModel' value='22.10.1.1'><input type='hidden' id='vinSearch' name='vinSearch' value='1'><input type='radio' NAME='dummyVar' VALUE='FDE}}L}536}604998}HO' data-type='int' onclick="setInterchange('FDE}}L}536}604998}HO');return true;" checked ID=0><label for=0>front, 1 piston (opt BR3), LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FDD}}R}536}604999}HO' data-type='int' onclick="setInterchange('FDD}}R}536}604999}HO');return true;"  ID=1><label for=1>front, 1 piston (opt BR3), RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FE?}}L}536}605022}HO' data-type='int' onclick="setInterchange('FE?}}L}536}605022}HO');return true;"  ID=2><label for=2>rear, 1 piston, w/o police package; solid brake rotor (12.6x.4", 320x10mm), LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FE>}}R}536}605023}HO' data-type='int' onclick="setInterchange('FE>}}R}536}605023}HO');return true;"  ID=3><label for=3>rear, 1 piston, w/o police package; solid brake rotor (12.6x.4", 320x10mm), RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FEA}}L}536}605024}HO' data-type='int' onclick="setInterchange('FEA}}L}536}605024}HO');return true;"  ID=4><label for=4>rear, 1 piston, w/o police package; vented brake rotor (12.6x.87", 320x22mm), LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FE@}}R}536}605025}HO' data-type='int' onclick="setInterchange('FE@}}R}536}605025}HO');return true;"  ID=5><label for=5>rear, 1 piston, w/o police package; vented brake rotor (12.6x.87", 320x22mm), RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FE=}}L}536}605028}HO' data-type='int' onclick="setInterchange('FE=}}L}536}605028}HO');return true;"  ID=6><label for=6>front, 2 piston, w/o police package; LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='FDF}}R}536}605029}HO' data-type='int' onclick="setInterchange('FDF}}R}536}605029}HO');return true;"  ID=7><label for=7>front, 2 piston, w/o police package; RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>?D}C}L}536}605036}HO' data-type='int' onclick="setInterchange('>?D}C}L}536}605036}HO');return true;"  ID=8><label for=8>front, 4 piston (opt BR4), black, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>?=}C}R}536}605037}HO' data-type='int' onclick="setInterchange('>?=}C}R}536}605037}HO');return true;"  ID=9><label for=9>front, 4 piston (opt BR4), black, RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>?D}B}L}536}605038}HO' data-type='int' onclick="setInterchange('>?D}B}L}536}605038}HO');return true;"  ID=10><label for=10>front, 4 piston (opt BR4), red, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>?=}B}R}536}605039}HO' data-type='int' onclick="setInterchange('>?=}B}R}536}605039}HO');return true;"  ID=11><label for=11>front, 4 piston (opt BR4), red, RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>BE>}B}L}536}605040}HO' data-type='int' onclick="setInterchange('>BE>}B}L}536}605040}HO');return true;"  ID=12><label for=12>front, 6 piston (opt BR7), black, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>BE=}B}R}536}605041}HO' data-type='int' onclick="setInterchange('>BE=}B}R}536}605041}HO');return true;"  ID=13><label for=13>front, 6 piston (opt BR7), black, RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>BE>}A}L}536}605042}HO' data-type='int' onclick="setInterchange('>BE>}A}L}536}605042}HO');return true;"  ID=14><label for=14>front, 6 piston (opt BR7), red, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>BE=}A}R}536}605043}HO' data-type='int' onclick="setInterchange('>BE=}A}R}536}605043}HO');return true;"  ID=15><label for=15>front, 6 piston (opt BR7), red, RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>AE}C}L}536}605044}HO' data-type='int' onclick="setInterchange('>AE}C}L}536}605044}HO');return true;"  ID=16><label for=16>rear, 4 piston (opt BR4 or BR7), black, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>AC}C}R}536}605045}HO' data-type='int' onclick="setInterchange('>AC}C}R}536}605045}HO');return true;"  ID=17><label for=17>rear, 4 piston (opt BR4 or BR7), black, RH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>AE}B}L}536}605046}HO' data-type='int' onclick="setInterchange('>AE}B}L}536}605046}HO');return true;"  ID=18><label for=18>rear, 4 piston (opt BR4 or BR7), red, LH  </label>
+<BR><input type='radio' NAME='dummyVar' VALUE='>AC}B}R}536}605047}HO' data-type='int' onclick="setInterchange('>AC}B}R}536}605047}HO');return true;"  ID=19><label for=19>rear, 4 piston (opt BR4 or BR7), red, RH  </label>
+<input type='radio' NAME='dummyVar' data-type='int' VALUE='None' ID=20 style='display:none'><label for=20> </label>
+</td></tr></table></td></tr><input type='hidden' name='dbModel' value='22.10.1.1'>
+<input type="hidden" NAME="userDate" VALUE="2018">
+<input type="hidden" NAME="userDate2" VALUE="2018">
+</td></tr></table><br><input type='image' name='Search Car Part Inventory' src='/inventory/button.jpg' border='0' width='60' height='34'><br><br></td></tr></table></CENTER></FORM></table></center><center><font size="1"><p>    
+        <span style="font:9px/1.5 Helvetica, Arial, Verdana, sans-serif;display:inline-block;max-width:500px;">
+        <br><br>
+        This service uses Car-Part Interchange Plus, see link for applicable copyright notices.<br>
+        By using this Car-Part.com search service, you agree to the <a target="_blank" style="color:#000000" href="/terms.htm">Website User Agreement</a>.<br><br>
+        <span style="font-weight:normal;">This may be copyright Chrysler/FCA, FORD, General Motors, Honda, Hyundai, Land Rover, Jaguar, Mazda, Nissan, Subaru, Toyota, Volkswagen, Volvo&nbsp;&nbsp;&bull;&nbsp;&nbsp;<a target="_blank" style="color:#000000" href='https://car.parts/copy'>Copyright Notice</a><br><br>
+        &copy;&nbsp;1998&nbsp;-&nbsp;2026 Car-Part.com</span>
+    	</span>
+</font></center><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"798f0c7e63a64d58af6e70edb03f1008","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>

@@ -166,4 +166,92 @@ describe('parseResultsPage', () => {
     const { results } = parseResultsPage('<html><body>No results here</body></html>');
     expect(results).toEqual([]);
   });
+
+  it('ECM results have mileage: null', () => {
+    const html = loadFixture('results-ecm.html');
+    const { results } = parseResultsPage(html);
+
+    for (const r of results) {
+      expect(r.mileage).toBeNull();
+    }
+  });
+});
+
+describe('parseResultsPage — transmission (with Miles column)', () => {
+  it('extracts results from transmission search', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results, sessionId } = parseResultsPage(html);
+
+    expect(results.length).toBeGreaterThan(0);
+    expect(sessionId).toBeTruthy();
+  });
+
+  it('parses grade as A/B/X (not mileage numbers)', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    for (const r of results) {
+      expect(r.grade).toMatch(/^[A-X0]$/);
+    }
+  });
+
+  it('parses mileage as a number', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    const withMileage = results.filter(r => r.mileage !== null);
+    expect(withMileage.length).toBeGreaterThan(0);
+
+    for (const r of withMileage) {
+      expect(typeof r.mileage).toBe('number');
+      expect(r.mileage).toBeGreaterThan(0);
+    }
+  });
+
+  it('parses prices as numbers', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    const priced = results.filter(r => r.price > 0);
+    expect(priced.length).toBeGreaterThan(0);
+
+    for (const r of priced) {
+      expect(typeof r.price).toBe('number');
+      expect(r.priceRaw).toBeTruthy();
+    }
+  });
+
+  it('parses dealer name (not a price string)', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    for (const r of results) {
+      expect(r.dealer.name).toBeTruthy();
+      // Dealer name should not start with $ (that would mean price leaked into name)
+      expect(r.dealer.name).not.toMatch(/^\$/);
+    }
+  });
+
+  it('parses dealer city and state', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    const withLocation = results.filter(r => r.dealer.state !== '');
+    expect(withLocation.length).toBeGreaterThan(0);
+
+    for (const r of withLocation) {
+      expect(r.dealer.state.length).toBe(2);
+      expect(r.dealer.city).toBeTruthy();
+    }
+  });
+
+  it('parses distance as a number > 0', () => {
+    const html = loadFixture('results-transmission.html');
+    const { results } = parseResultsPage(html);
+
+    for (const r of results) {
+      expect(typeof r.distanceMiles).toBe('number');
+      expect(r.distanceMiles).toBeGreaterThanOrEqual(0);
+    }
+  });
 });

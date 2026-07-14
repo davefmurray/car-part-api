@@ -10,6 +10,7 @@ const loadFixture = (name: string) =>
 
 const interchangeHtml = loadFixture('interchange-caliper.html');
 const resultsHtml = loadFixture('results-ecm.html');
+const transmissionHtml = loadFixture('results-transmission.html');
 
 describe('CarPartClient', () => {
   beforeEach(() => {
@@ -172,6 +173,55 @@ describe('CarPartClient', () => {
     expect(variants.length).toBeGreaterThanOrEqual(18);
     expect(variants[0].description).toBeTruthy();
     expect(variants.some(v => v.selected)).toBe(true);
+  });
+
+  it('handles transmission results with Miles column', async () => {
+    const mockFetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        text: () => Promise.resolve(interchangeHtml),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        text: () => Promise.resolve(transmissionHtml),
+      });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const client = new CarPartClient({ zip: '32073', requestDelay: 0 });
+    const result = await client.search({
+      vin: '2C3CDXBG2JH247820',
+      part: 'Transmission',
+      interchangeVariant: 1,
+    });
+
+    expect(result.results.length).toBeGreaterThan(0);
+    const first = result.results[0];
+
+    // Mileage should be a number, not null
+    expect(first.mileage).not.toBeNull();
+    expect(typeof first.mileage).toBe('number');
+
+    // Dealer name should be a real name, not a price string
+    expect(first.dealer.name).not.toMatch(/^\$/);
+
+    // Grade should be A/B/X, not a mileage number
+    expect(first.grade).toMatch(/^[A-X0]$/);
+  });
+
+  it('ECM results have null mileage', async () => {
+    const mockFetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      text: () => Promise.resolve(resultsHtml),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const client = new CarPartClient({ zip: '32073', requestDelay: 0 });
+    const result = await client.search({ vin: '2C3CDXBG2JH247820', part: 'Engine Computer' });
+
+    for (const r of result.results) {
+      expect(r.mileage).toBeNull();
+    }
   });
 
   it('getInterchangeVariants returns empty for single-variant parts', async () => {

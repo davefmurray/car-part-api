@@ -253,6 +253,18 @@ export function parseResultsPage(html: string): {
     return { results: [], sessionId };
   }
 
+  // Detect column layout from the header row (rows[0]).
+  // Some parts (Transmission, Engine) include an extra "Miles" column at index 2
+  // which shifts all subsequent columns right by 1.
+  const headerCellRegex = /<td[^>]*>([\s\S]*?)<\/td>/gi;
+  const headerCells: string[] = [];
+  let hMatch;
+  while ((hMatch = headerCellRegex.exec(rows[0])) !== null) {
+    headerCells.push(stripHtml(hMatch[1]));
+  }
+  const hasMiles = headerCells.some((c) => /\bMiles\b/i.test(c));
+  const offset = hasMiles ? 1 : 0;
+
   // Skip header row (index 0), parse data rows
   const results: PartResult[] = [];
   for (let i = 1; i < rows.length; i++) {
@@ -267,10 +279,10 @@ export function parseResultsPage(html: string): {
     }
 
     // Skip rows with wrong number of cells (pagination rows, etc.)
-    if (cells.length < 6) continue;
+    if (cells.length < 6 + offset) continue;
 
     // Skip repeated header rows (contain 'Price' in price column)
-    const priceText = stripHtml(cells[4]);
+    const priceText = stripHtml(cells[4 + offset]);
     if (priceText.includes('Price')) continue;
 
     // Column 0: Year / Part / Model (separated by <br>)
@@ -288,22 +300,31 @@ export function parseResultsPage(html: string): {
     const imageUrl = imageMatch ? imageMatch[1] : null;
     const description = stripHtml(cells[1]);
 
-    // Column 2: Grade
-    const grade = stripHtml(cells[2]);
+    // Column 2 (optional): Miles — only present for Transmission, Engine, etc.
+    let mileage: number | null = null;
+    if (hasMiles) {
+      const milesText = stripHtml(cells[2]);
+      // Handle "89,092 --km-- 143,000" (Canadian dual format) — take the first number
+      const milesMatch = milesText.match(/([\d,]+)/);
+      if (milesMatch) mileage = parseInt(milesMatch[1].replace(/,/g, ''), 10);
+    }
 
-    // Column 3: Stock#
-    const stockNumber = stripHtml(cells[3]);
+    // Column 2+offset: Grade
+    const grade = stripHtml(cells[2 + offset]);
 
-    // Column 4: Price
-    const { price, priceRaw, priceLabel, priceCAD } = parsePrice(cells[4]);
+    // Column 3+offset: Stock#
+    const stockNumber = stripHtml(cells[3 + offset]);
 
-    // Column 5: Dealer Info
-    const dealer = parseDealerInfo(cells[5]);
+    // Column 4+offset: Price
+    const { price, priceRaw, priceLabel, priceCAD } = parsePrice(cells[4 + offset]);
 
-    // Column 6: Distance (may not exist in all formats)
+    // Column 5+offset: Dealer Info
+    const dealer = parseDealerInfo(cells[5 + offset]);
+
+    // Column 6+offset: Distance (may not exist in all formats)
     let distanceMiles = 0;
-    if (cells.length > 6) {
-      const distText = stripHtml(cells[6]);
+    if (cells.length > 6 + offset) {
+      const distText = stripHtml(cells[6 + offset]);
       const distMatch = distText.match(/(\d+)/);
       if (distMatch) distanceMiles = parseInt(distMatch[1], 10);
     }
@@ -328,6 +349,7 @@ export function parseResultsPage(html: string): {
       distanceMiles,
       imageUrl,
       co2eSavingsKg,
+      mileage,
     });
   }
 

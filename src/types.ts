@@ -64,6 +64,8 @@ export interface PartResult {
   imageUrl: string | null;
   /** Estimated CO2e savings in kg */
   co2eSavingsKg: number | null;
+  /** Donor part mileage — only present for parts with a Miles column (Transmission, Engine, etc.) */
+  mileage: number | null;
 }
 
 /** Dealer/recycler information */
